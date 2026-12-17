@@ -43,7 +43,9 @@
 <script>
   setTimeout(function(){
     var m = document.getElementById('msg');
-    if (m) m.textContent = 'Scrivi la tua domanda a Permy nella chat. Se la chat non compare, ricarica la pagina.';
+    if (!m) return;
+    if (window.customElements && customElements.get('elevenlabs-convai')) m.style.visibility = 'hidden';
+    else m.textContent = 'La chat non si è caricata. Ricarica la pagina.';
   }, 4000);
 </script>
 </body>
